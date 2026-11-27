@@ -1,15 +1,32 @@
-# Portfolio — Player 01
+# HELIOS — A Portfolio You Orbit
 
-The personal portfolio site for Muhammad Haider Abdullah, published as the main GitHub Pages site:
+A 3D solar-system portfolio built by **Muhammad Haider Abdullah** ([@mhaiderabdullah0-eng](https://github.com/mhaiderabdullah0-eng)) — the main creator. Contributions by **Sarim Mohib** ([@sarimmohib](https://github.com/sarimmohib)).
 
-**https://mhaiderabdullah0-eng.github.io/**
+This repository is the static, GitHub-Pages-ready build. There is no build step required to deploy: the served files (HTML, CSS, minified JS, vendor libs and world builds) are already committed.
 
-It is a single self-contained `index.html` (plus the `portrait.jpeg` / `preview.png` preview assets) — a retro "player card" style portfolio with a flip card, an overdrive meter, skill loadout and a save-slot section that links out to the games site.
+## Run locally
 
-## Related project
+```bash
+node server.mjs
+```
 
-- [Haider-console](https://github.com/mhaiderabdullah0-eng/Haider-console) — 100 playable retro games, published on its own page at https://mhaiderabdullah0-eng.github.io/Haider-console/. The main page links to it from the nav, the hero and the save-slot section.
+Then open http://localhost:8123. `server.mjs` is only for local development; GitHub Pages serves the static files directly.
 
-## Local preview
+## What's here
 
-Just open `index.html` in a browser — everything is inline and there are no external requests.
+- `index.html`, `styles.min.css`, `js/`, `vendor/`, `fonts/` — the solar-system shell.
+- `worlds/*/dist/` — each world's built page.
+- `portals/haider/` and `portals/console/` — the biography and console pages.
+- `audio/` — per-star music beds and the system bed.
+- `WORLDS.md` — world/source mapping, music assignments and maintenance notes.
+
+Portals use relative paths so the site works both at the domain root and at a project Pages path like `https://sarimmohib.github.io/helios/`.
+
+## Handing over
+
+The main creator, @mhaiderabdullah0-eng, has write access and can take over directly. Keep the credit order in this README and in commit messages: Haider is the creator; Sarim is a contributor.
+
+## Notes
+
+- Images are hosted in the companion repository `helios-assets` and referenced by URL, keeping this repo light.
+- Portal pages are prefetched one at a time when the browser is idle, so clicking a world feels faster.
